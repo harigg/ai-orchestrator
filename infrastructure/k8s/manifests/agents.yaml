@@ -52,8 +52,8 @@ spec:
     spec:
       containers:
         - name: webhook-receiver
-          image: 192.168.49.2:30002/ai-company/webhook-receiver:latest
-          imagePullPolicy: Always
+          image: ai-orchestrator:latest
+          imagePullPolicy: Never
           ports:
             - containerPort: 8080
           envFrom:

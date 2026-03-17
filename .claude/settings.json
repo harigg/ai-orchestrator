@@ -1,0 +1,33 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"$CLAUDE_TOOL_INPUT\" | bash /Users/hari/dev/ai-orchestrator/.claude/hooks/kubectl-guard.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"$CLAUDE_TOOL_INPUT\" | bash /Users/hari/dev/ai-orchestrator/.claude/hooks/secrets-scan.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"$CLAUDE_TOOL_INPUT\" | bash /Users/hari/dev/ai-orchestrator/.claude/hooks/secrets-scan.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
